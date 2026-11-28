@@ -1,0 +1,7 @@
+/generators/fake-address /generators/test-address 301
+/generators/fake-name /generators/test-name 301
+/generators/fake-email /generators/test-email 301
+/generators/fake-phone /generators/test-phone 301
+/generators/fake-profile /generators/test-profile 301
+/converters/docx-to-pdf /converters 301
+/generators/credit-card /generators 301
