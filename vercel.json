@@ -42,6 +42,11 @@
       "source": "/converters/docx-to-pdf",
       "destination": "/converters",
       "permanent": true
+    },
+    {
+      "source": "/generators/credit-card",
+      "destination": "/generators",
+      "permanent": true
     }
   ]
 }

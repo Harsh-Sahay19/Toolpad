@@ -21,6 +21,8 @@
 
 
 <script type="application/ld+json" data-generated="webapp">{"@context":"https://schema.org","@type":"WebApplication","name":"JSON to CSV converter","url":"https://toolpad.in/converters/json-to-csv","description":"Convert a JSON array to CSV format with auto-generated headers from object keys. Values with commas or quotes are properly escaped. Download as a .csv file ready for Excel or Google Sheets.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://toolpad.in/converters"},{"@type":"ListItem","position":3,"name":"JSON to CSV converter","item":"https://toolpad.in/converters/json-to-csv"}]}</script>
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why is a column missing from my CSV?","acceptedAnswer":{"@type":"Answer","text":"The columns come from the first object only. Add the missing key to the first object, with an empty string where the value is unknown."}},{"@type":"Question","name":"Why does a cell show [object Object] ?","acceptedAnswer":{"@type":"Answer","text":"The value is a nested object, which CSV cannot hold. Flatten it into separate keys first, such as address_city ."}},{"@type":"Question","name":"Will a value starting with = become a formula?","acceptedAnswer":{"@type":"Answer","text":"It can. Put an apostrophe at the start of the value in your JSON. The converter keeps it, as in '=1+1 , so the spreadsheet shows the text."}},{"@type":"Question","name":"Why do I get \"Input must be a JSON array\"?","acceptedAnswer":{"@type":"Answer","text":"The converter needs the input to be a list in square brackets, containing objects. A single object in braces is rejected."}}]}</script>
 </head>
@@ -44,7 +46,6 @@
             <a class="menu-link" href="/generators/test-address-india">Test address India</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Financial</p>
-            <a class="menu-link" href="/generators/credit-card">Credit card</a>
             <a class="menu-link" href="/generators/iban">IBAN</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Device and network</p>
@@ -211,7 +212,6 @@ Ben,Leeds</div>
       <a href="/generators/test-name">Test name</a>
       <a href="/generators/test-address">Test address</a>
       <a href="/generators/imei">IMEI</a>
-      <a href="/generators/credit-card">Credit card</a>
       <a href="/generators/password">Password</a>
     </div>
     <div class="footer-col">
