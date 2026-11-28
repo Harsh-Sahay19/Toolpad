@@ -20,8 +20,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
 
 
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://toolpad.in/generators"},{"@type":"ListItem","position":3,"name":"Test email generator","item":"https://toolpad.in/generators/test-email"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will emails to these addresses bounce?","acceptedAnswer":{"@type":"Answer","text":"Emails to generated addresses at domains like gmail.com, yahoo.com etc. will likely bounce since the mailboxes don't exist. To guarantee no delivery, use @example.com or @testmail.com addresses — these domains are specifically designated for testing."}},{"@type":"Question","name":"Do generated emails pass email validation?","acceptedAnswer":{"@type":"Answer","text":"Yes — all generated addresses are syntactically valid RFC 5322 email addresses. They will pass format validation checks (regex patterns, HTML5 email input validation). They will not pass deliverability checks (MX record verification or mailbox existence checks)."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will emails to these addresses be delivered?","acceptedAnswer":{"@type":"Answer","text":"No. The example domains are reserved for documentation, so they are not real mailboxes. Use them in forms and databases, not as a delivery test."}},{"@type":"Question","name":"Why did gmail.com and yahoo.com disappear?","acceptedAnswer":{"@type":"Answer","text":"Addresses on those domains can match real people, so they are not offered as test data. Use the example domains instead."}},{"@type":"Question","name":"Can I use these for a signup form test?","acceptedAnswer":{"@type":"Answer","text":"Yes. The addresses pass format checks, so they work for testing validation and the form's flow. Some signup forms reject reserved domains, which is also a useful test."}},{"@type":"Question","name":"Is my list sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The list is generated and shown in your browser."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -148,11 +150,9 @@
       <option value="numbered">firstname+number@</option>
     </select>
     <select id="domainSel" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-2);background:var(--white);color:var(--slate);font-family:var(--font-body);font-size:14px">
-      <option value="mixed">Mix of domains</option>
-      <option value="gmail">gmail.com only</option>
-      <option value="common">Common (gmail, yahoo, outlook)</option>
-      <option value="example" selected>example.com (safe)</option>
-      <option value="test">testmail.com</option>
+      <option value="example" selected>example.com</option>
+      <option value="example-org">example.org</option>
+      <option value="example-net">example.net</option>
     </select>
     <select id="countSel" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-2);background:var(--white);color:var(--slate);font-family:var(--font-body);font-size:14px">
       <option value="10" selected>10 emails</option>
@@ -181,24 +181,48 @@
 
   
   <div class="seo-content">
-    <h2>Why use a test email generator?</h2>
-    <p>Using real email addresses in test databases creates privacy risks and potentially triggers real email sends. Test email addresses that follow realistic patterns let you test email validation logic, form submissions, and user registration flows without using real contact information.</p>
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>Which domains the generator uses</h2>
+  <p>The generator uses <code>example.com</code>, <code>example.org</code> and <code>example.net</code>. These are reserved for documentation and testing (RFC 2606), so they are not registered to anyone for email. Real providers such as gmail.com and yahoo.com are no longer offered, because a generated address on those domains could reach a real person.</p>
 
-    <h3>Email generation styles</h3>
-    <ul>
-      <li><strong>firstname.lastname@</strong> — the most common real-world pattern (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="91fbfef9ffbfe2fcf8e5f9d1f6fcf0f8fdbff2fefc">[email&#160;protected]</a>)</li>
-      <li><strong>firstname_lastname@</strong> — underscore separator (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="43292c2b2d1c302e2a372b033a222b2c2c6d202c2e">[email&#160;protected]</a>)</li>
-      <li><strong>initials+lastname@</strong> — first initial + last name (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="610b120c081509210e14150d0e0e0a4f020e0c">[email&#160;protected]</a>)</li>
-      <li><strong>firstname+number@</strong> — name with numeric suffix (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cf6f3f4f2a8aedcfbf1fdf5f0b2fff3f1">[email&#160;protected]</a>)</li>
-    </ul>
+  <h2>Sample output</h2>
+  <p>One run with the dot style and example.com gave:</p>
+  <div class="mono-block">emma.smith@example.com
+laura.garcia@example.com
+david.patel@example.com</div>
 
-    <h3>Safe domains for testing</h3>
-    <p>If you want to avoid any chance of real email delivery, use <code>example.com</code> — it is an IANA-reserved domain specifically for documentation and testing purposes. No email sent to @example.com will ever be delivered.</p>
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>Style.</strong> The dot style gives <code>firstname.lastname</code>. The underscore, initials and numbered styles change only the local part before the @ sign.</li>
+    <li><strong>Domain.</strong> Each domain option gives addresses on that one domain. Choosing example.org gives <code>@example.org</code> addresses only.</li>
+    <li><strong>Count.</strong> The list can be 10, 25, 50 or 100 addresses. Each run gives a new random list.</li>
+  </ul>
 
+  <h2>Limits</h2>
+  <ul>
+    <li>The names come from fixed lists of common English and Indian first and last names. They are invented, but a name in the list may belong to real people.</li>
+    <li>Duplicate addresses are possible in a long list, because names are picked at random.</li>
+    <li>Do not use these addresses to send real mail, and do not add them to a real mailing list.</li>
+  </ul>
 
-    <div class="faq-item"><div class="faq-q">Will emails to these addresses bounce? <span class="faq-toggle">+</span></div><div class="faq-a">Emails to generated addresses at domains like gmail.com, yahoo.com etc. will likely bounce since the mailboxes don't exist. To guarantee no delivery, use @example.com or @testmail.com addresses — these domains are specifically designated for testing.</div></div>
-    <div class="faq-item"><div class="faq-q">Do generated emails pass email validation? <span class="faq-toggle">+</span></div><div class="faq-a">Yes — all generated addresses are syntactically valid RFC 5322 email addresses. They will pass format validation checks (regex patterns, HTML5 email input validation). They will not pass deliverability checks (MX record verification or mailbox existence checks).</div></div>
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Will emails to these addresses be delivered? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The example domains are reserved for documentation, so they are not real mailboxes. Use them in forms and databases, not as a delivery test.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Why did gmail.com and yahoo.com disappear? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Addresses on those domains can match real people, so they are not offered as test data. Use the example domains instead.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I use these for a signup form test? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. The addresses pass format checks, so they work for testing validation and the form's flow. Some signup forms reject reserved domains, which is also a useful test.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is my list sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The list is generated and shown in your browser.</div>
+  </div>
+</div>
 
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/generators/test-name" class="related-card"><h4>Test name generator</h4><p>Names to go with emails</p></a>
@@ -250,18 +274,16 @@
 const FM=['james','john','robert','michael','david','liam','noah','aarav','arjun','carlos','wei','lucas'];
 const FF=['mary','jennifer','emma','olivia','priya','ananya','sophia','mia','ana','sofia','mei','laura'];
 const FL=['smith','johnson','williams','brown','garcia','sharma','patel','kumar','singh','wang','rodriguez'];
-const DOMAINS_ALL=['gmail.com','yahoo.com','outlook.com','hotmail.com','protonmail.com','icloud.com','example.com','testmail.com'];
-const DOMAINS_COMMON=['gmail.com','yahoo.com','outlook.com'];
+const DOMAINS_ALL=['example.com','example.org','example.net'];
 
 function rp(a){return a[Math.floor(Math.random()*a.length)];}
 function ri(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 
 function getDomains(sel){
   switch(sel){
-    case 'gmail':   return ['gmail.com'];
-    case 'common':  return DOMAINS_COMMON;
-    case 'example': return ['example.com'];
-    case 'test':    return ['testmail.com'];
+    case 'example':     return ['example.com'];
+    case 'example-org': return ['example.org'];
+    case 'example-net': return ['example.net'];
     default:        return DOMAINS_ALL;
   }
 }

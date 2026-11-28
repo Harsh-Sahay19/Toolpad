@@ -21,8 +21,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
 
 
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://toolpad.in/generators"},{"@type":"ListItem","position":3,"name":"MAC address generator","item":"https://toolpad.in/generators/mac-address"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these real MAC addresses? +","acceptedAnswer":{"@type":"Answer","text":"No. While the OUI prefixes are real (assigned to actual manufacturers), the NIC-specific portion is randomly generated. These addresses will not match any real physical device."}},{"@type":"Question","name":"What is the difference between unicast and multicast MAC addresses? +","acceptedAnswer":{"@type":"Answer","text":"In a MAC address, the least significant bit of the first byte indicates whether the address is unicast (0) or multicast (1). All addresses generated here are unicast (the first byte's LSB is 0), matching real device addresses."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does every address start with 02:00:00?","acceptedAnswer":{"@type":"Answer","text":"That prefix is locally administered, so no manufacturer is assigned to it. Real vendor prefixes were removed from the generator, so a test address cannot be mistaken for a real device."}},{"@type":"Question","name":"Are the addresses unique?","acceptedAnswer":{"@type":"Answer","text":"Not guaranteed. The last three pairs are random, so two addresses in a long list can be the same."}},{"@type":"Question","name":"What is the difference between uppercase and lowercase?","acceptedAnswer":{"@type":"Answer","text":"Nothing, for a MAC address. Some systems expect one form, so use the form your software shows."}},{"@type":"Question","name":"Is my list sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The addresses are generated and displayed in your browser."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -142,15 +144,7 @@
 
   <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center">
     <select id="ouiSelect" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-2);background:var(--white);color:var(--slate);font-family:var(--font-body);font-size:14px">
-      <option value="">Random manufacturer</option>
-      <option value="F4:5C:89">Apple</option>
-      <option value="00:1B:21">Intel</option>
-      <option value="00:23:AE">Cisco</option>
-      <option value="B8:27:EB">Raspberry Pi Foundation</option>
-      <option value="DC:A6:32">Raspberry Pi Ltd</option>
-      <option value="E4:5F:01">Samsung</option>
-      <option value="00:50:56">VMware</option>
-      <option value="00:1A:2B">Generic</option>
+      <option value="">Locally administered (02:00:00)</option>
     </select>
     <select id="sepSelect" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-2);background:var(--white);color:var(--slate);font-family:var(--font-body);font-size:14px">
       <option value=":">Colon (AA:BB:CC:DD:EE:FF)</option>
@@ -193,25 +187,49 @@
 
   
   <div class="seo-content">
-    <h2>What is a MAC address?</h2>
-    <p>A MAC (Media Access Control) address is a unique hardware identifier assigned to every network interface controller (NIC). It is a 48-bit (6-byte) address typically written as six groups of two hexadecimal digits separated by colons or hyphens — for example <code>00:1A:2B:3C:4D:5E</code>.</p>
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>What the generator produces</h2>
+  <p>A MAC address has six pairs of hex digits. The first three pairs are the organisational prefix, and the last three are chosen at random. The generator always uses <code>02:00:00</code> as the prefix. The second digit of that prefix has its locally administered bit set, which means no manufacturer is assigned to it. The addresses are for testing, and they will not match a real device's hardware address.</p>
 
-    <h3>What is an OUI prefix?</h3>
-    <p>The first three bytes (24 bits) of a MAC address are the OUI — Organizationally Unique Identifier. This prefix identifies the manufacturer of the network interface. The IEEE assigns OUI prefixes to manufacturers. This generator uses real OUI prefixes from Apple, Intel, Cisco, Raspberry Pi, Samsung, and VMware to create realistic addresses.</p>
+  <h2>Sample output</h2>
+  <p>One run with the colon separator gave:</p>
+  <div class="mono-block">02:00:00:be:19:a9
+02:00:00:f1:1a:68
+02:00:00:48:57:21</div>
+  <p>With the hyphen separator and uppercase, the same kind of value looks like <code>02-00-00-89-C4-E8</code>.</p>
 
-    <h3>Common uses for generated MAC addresses</h3>
-    <ul>
-      <li>Network simulation and topology testing in virtual environments</li>
-      <li>Testing network device management software (MDM, NAC systems)</li>
-      <li>Populating test databases for network inventory applications</li>
-      <li>Testing MAC-based authentication and filtering logic</li>
-      <li>Generating test data for network monitoring dashboards</li>
-    </ul>
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>Separators.</strong> Colon, hyphen and no separator are available. <code>0200001B2A3C</code> is the same address as <code>02:00:00:1b:2a:3c</code> with no separator.</li>
+    <li><strong>Case.</strong> Lowercase and uppercase are the same address written two ways.</li>
+    <li><strong>Count.</strong> The list can be 1, 5, 10, 25 or 50 addresses. Each row is independent, so an address can repeat in a long list.</li>
+  </ul>
 
+  <h2>Limits</h2>
+  <ul>
+    <li>The generator does not guarantee uniqueness. The last three pairs are random, so duplicates are possible.</li>
+    <li>Real vendor prefixes are not offered, so a generated address cannot be traced to a manufacturer.</li>
+    <li>Do not use these addresses on a network you do not control, because they may collide with devices on it.</li>
+  </ul>
 
-    <div class="faq-item"><div class="faq-q">Are these real MAC addresses? <span>+</span></div><div class="faq-a">No. While the OUI prefixes are real (assigned to actual manufacturers), the NIC-specific portion is randomly generated. These addresses will not match any real physical device.</div></div>
-    <div class="faq-item"><div class="faq-q">What is the difference between unicast and multicast MAC addresses? <span>+</span></div><div class="faq-a">In a MAC address, the least significant bit of the first byte indicates whether the address is unicast (0) or multicast (1). All addresses generated here are unicast (the first byte's LSB is 0), matching real device addresses.</div></div>
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Why does every address start with 02:00:00? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">That prefix is locally administered, so no manufacturer is assigned to it. Real vendor prefixes were removed from the generator, so a test address cannot be mistaken for a real device.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Are the addresses unique? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Not guaranteed. The last three pairs are random, so two addresses in a long list can be the same.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What is the difference between uppercase and lowercase? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Nothing, for a MAC address. Some systems expect one form, so use the form your software shows.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is my list sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The addresses are generated and displayed in your browser.</div>
+  </div>
+</div>
 
   <div class="related-tools">
     <h3>Related tools</h3>
@@ -263,7 +281,8 @@
 </footer>
 
 <script>
-const OUI_NAMES = {'F4:5C:89':'Apple','00:1B:21':'Intel','00:23:AE':'Cisco','B8:27:EB':'Raspberry Pi Foundation','DC:A6:32':'Raspberry Pi Ltd','E4:5F:01':'Samsung','00:50:56':'VMware','00:1A:2B':'Generic'};
+// 02:00:00 has the locally administered bit set, so no manufacturer is assigned to it.
+const OUI_NAMES = {'02:00:00':'Locally administered (test)'};
 const ALL_OUI = Object.keys(OUI_NAMES);
 
 function genMac(oui, sep, cas) {

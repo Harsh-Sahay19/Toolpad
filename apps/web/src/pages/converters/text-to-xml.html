@@ -18,7 +18,12 @@
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
 
+
+
+
+<script type="application/ld+json" data-generated="webapp">{"@context":"https://schema.org","@type":"WebApplication","name":"Text to XML converter","url":"https://toolpad.in/converters/text-to-xml","description":"Convert plain key:value text into well-formed XML documents. Specify a root element name. Runs entirely in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://toolpad.in/converters"},{"@type":"ListItem","position":3,"name":"Text to XML converter","item":"https://toolpad.in/converters/text-to-xml"}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser, so the text stays on your device."}},{"@type":"Question","name":"Why do spaces become underscores?","acceptedAnswer":{"@type":"Answer","text":"XML element names cannot contain spaces, so each space in a key is replaced with an underscore."}},{"@type":"Question","name":"Why is my output invalid for a key like 1st?","acceptedAnswer":{"@type":"Answer","text":"An XML name cannot begin with a digit. Rename the key, for example to first , before converting."}},{"@type":"Question","name":"Can I choose the root element?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the name in the root field before you convert. The default is record ."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header">
@@ -142,25 +147,54 @@
   </div>
   <div id="st" style="display:none;padding:10px 16px;border-radius:var(--radius);font-size:13px;margin-bottom:24px"></div>
     <div class="seo-content">
-    <h2>How text to XML works</h2>
-    <p>Each line with a colon or an equals sign becomes one element. The text before the separator becomes the element name, and the text after it becomes the content. Spaces in a name are replaced with underscores, and every element is wrapped in the root name you choose. The default root name is <code>record</code>.</p>
-    <h2>Example</h2>
-    <div class="mono-block">name: John Doe
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>How text becomes XML</h2>
+  <p>Each line with a colon or an equals sign becomes one element. The text before the separator is the element name, and the text after it is the element's content. Spaces in a name are replaced with underscores, and every element is placed inside the root element you name. The default root name is <code>record</code>.</p>
+
+  <h2>Worked example</h2>
+  <p>With the root name <code>person</code>, this text:</p>
+  <div class="mono-block">name: John Doe
 age: 30</div>
-    <p>with the root name <code>person</code> converts to:</p>
-    <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+  <p>converts to:</p>
+  <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;person&gt;
   &lt;name&gt;John Doe&lt;/name&gt;
   &lt;age&gt;30&lt;/age&gt;
 &lt;/person&gt;</div>
-    <h2>Limitations</h2>
-    <ul>
-      <li>Lines without a colon or an equals sign are skipped.</li>
-      <li>Only the first colon on a line is the separator, so values can contain colons.</li>
-      <li>Every value is text. Numbers and booleans are not typed.</li>
-      <li>Element names are not checked. A name that starts with a digit produces invalid XML.</li>
-    </ul>
+
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>Key with a space.</strong> <code>first name: Ada</code> gives <code>&lt;first_name&gt;Ada&lt;/first_name&gt;</code>.</li>
+    <li><strong>Special characters in a value.</strong> <code>company: Tom &amp; Jerry &lt;Ltd&gt;</code> gives <code>&lt;company&gt;Tom &amp;amp; Jerry &amp;lt;Ltd&amp;gt;&lt;/company&gt;</code>. The characters are escaped, so the XML stays well-formed.</li>
+    <li><strong>Line without a separator.</strong> <code>just text</code> is skipped, and the line after it still converts.</li>
+    <li><strong>Key that starts with a digit.</strong> <code>1st: first</code> gives <code>&lt;1st&gt;first&lt;/1st&gt;</code>. XML element names cannot start with a digit, so the output is invalid. The tool does not report this.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The output is flat. Every line becomes a child of the root element, and nested elements cannot be written.</li>
+    <li>Element names are not checked. Rename keys that start with a digit before converting.</li>
+    <li>Every value is text, and the tool does not write XML attributes.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Is my text sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The conversion runs in your browser, so the text stays on your device.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Why do spaces become underscores? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">XML element names cannot contain spaces, so each space in a key is replaced with an underscore.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why is my output invalid for a key like 1st? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">An XML name cannot begin with a digit. Rename the key, for example to <code>first</code>, before converting.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I choose the root element? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. Type the name in the root field before you convert. The default is <code>record</code>.</div>
+  </div>
+</div>
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/converters/text-to-json" class="related-card"><h4>Text to JSON</h4><p>Convert to JSON instead</p></a>
     <a href="/formatters/xml" class="related-card"><h4>XML formatter</h4><p>Prettify XML</p></a>

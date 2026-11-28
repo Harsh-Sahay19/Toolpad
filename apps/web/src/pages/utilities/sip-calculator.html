@@ -20,8 +20,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
 
 
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Utilities","item":"https://toolpad.in/utilities"},{"@type":"ListItem","position":3,"name":"SIP calculator","item":"https://toolpad.in/utilities/sip-calculator"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a SIP?","acceptedAnswer":{"@type":"Answer","text":"A systematic investment plan (SIP) is a way to invest a fixed amount at regular intervals, usually monthly, into a fund. Regular investing spreads your purchases over time."}},{"@type":"Question","name":"How accurate is the result?","acceptedAnswer":{"@type":"Answer","text":"The calculator assumes one fixed return for the whole period. Real markets move up and down, so actual results will differ. Treat the figure as an illustration of compounding, not a forecast."}},{"@type":"Question","name":"Does it include fees or taxes?","acceptedAnswer":{"@type":"Answer","text":"No. Fund charges, exit loads, taxes on gains and inflation are not included. Check these with your fund provider or a tax adviser before you invest."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the result guaranteed?","acceptedAnswer":{"@type":"Answer","text":"No. The result uses the rate you enter for every month. Real returns change, and the value can be lower than the estimate."}},{"@type":"Question","name":"Why did 0% give a return?","acceptedAnswer":{"@type":"Answer","text":"The calculator does not accept rates below 1%, so 0% is calculated as 1%."}},{"@type":"Question","name":"Why is the maturity value more than the amount invested?","acceptedAnswer":{"@type":"Answer","text":"The difference is the returns. Each monthly payment earns interest for as long as it stays invested, so the returns grow over time."}},{"@type":"Question","name":"Does this include tax or fees?","acceptedAnswer":{"@type":"Answer","text":"No. Check the tax and charges that apply to your plan before you rely on the figure."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -202,31 +204,55 @@
 
   
   <div class="seo-content">
-    <h2>How it is calculated</h2>
-    <p>Each instalment is invested at the start of the month, so the formula is that of an annuity due:</p>
-    <div class="mono-block">FV = P × ((1 + i)^n − 1) ÷ i × (1 + i)
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>How the estimate is calculated</h2>
+  <p>The calculator uses the future value of an annuity paid at the start of each month. The monthly rate is the annual rate divided by 12, and the value after <code>n</code> months is the monthly amount multiplied by <code>((1 + i)<sup>n</sup> − 1) / i</code> and by <code>(1 + i)</code>. The last factor is what makes each payment earn interest from the first month it is paid.</p>
 
-P = monthly investment
-i = annual return ÷ 12 ÷ 100
-n = years × 12</div>
-    <p>If the return is 0, the value is simply P × n. Figures are rounded to the nearest whole unit of the selected currency.</p>
+  <h2>Worked example</h2>
+  <p>A monthly amount of ₹5,000 at 12% a year for 10 years gives:</p>
+  <ul>
+    <li>Amount invested: <strong>₹6,00,000</strong> (₹5,000 × 120 months)</li>
+    <li>Returns: <strong>₹5,61,695</strong></li>
+    <li>Maturity value: <strong>₹11,61,695</strong></li>
+  </ul>
+
+  <h2>Input limits</h2>
+  <p>The fields are clamped to a range, so a value outside it is changed:</p>
+  <ul>
+    <li><strong>Monthly amount below ₹500</strong> becomes ₹500. An input of ₹100 is shown as ₹500 and calculated at ₹500.</li>
+    <li><strong>Rate of 0%</strong> becomes 1%. The 0% case gives the same maturity value as 1%, which is ₹6,31,275 for ₹5,000 over 10 years.</li>
+    <li><strong>Rate above 30%</strong> becomes 30%.</li>
+    <li><strong>Years above 40</strong> become 40.</li>
+  </ul>
+
+  <h2>Assumptions</h2>
+  <ul>
+    <li>The return rate stays the same for the whole period.</li>
+    <li>Taxes, fees, inflation and changes to the monthly amount are not included.</li>
+    <li>Returns are not guaranteed. Investments can lose value, and a lower return makes a large difference over a long period.</li>
+  </ul>
+  <p>This calculator is for planning, and it is not financial advice. For a decision about investing, speak to a licensed financial adviser.</p>
+
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Is the result guaranteed? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The result uses the rate you enter for every month. Real returns change, and the value can be lower than the estimate.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Why did 0% give a return? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The calculator does not accept rates below 1%, so 0% is calculated as 1%.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why is the maturity value more than the amount invested? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The difference is the returns. Each monthly payment earns interest for as long as it stays invested, so the returns grow over time.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Does this include tax or fees? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. Check the tax and charges that apply to your plan before you rely on the figure.</div>
+  </div>
+</div>
 
-  <section class="seo-content" style="padding-top:0">
-    <h2>Questions</h2>
-    <div class="faq-item">
-      <button class="faq-q" type="button" aria-expanded="true">What is a SIP? <span class="faq-toggle">−</span></button>
-      <div class="faq-a">A systematic investment plan (SIP) is a way to invest a fixed amount at regular intervals, usually monthly, into a fund. Regular investing spreads your purchases over time.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" type="button" aria-expanded="false" data-faq="accuracy">How accurate is the result? <span class="faq-toggle">+</span></button>
-      <div class="faq-a">The calculator assumes one fixed return for the whole period. Real markets move up and down, so actual results will differ. Treat the figure as an illustration of compounding, not a forecast.</div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-q" type="button" aria-expanded="false">Does it include fees or taxes? <span class="faq-toggle">+</span></button>
-      <div class="faq-a">No. Fund charges, exit loads, taxes on gains and inflation are not included. Check these with your fund provider or a tax adviser before you invest.</div>
-    </div>
-  </section>
+  
 
   <section class="related">
     <h2>Related tools</h2>

@@ -20,8 +20,10 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
 
 
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://toolpad.in/generators"},{"@type":"ListItem","position":3,"name":"Phone number generator","item":"https://toolpad.in/generators/test-phone"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these real phone numbers?","acceptedAnswer":{"@type":"Answer","text":"No. Numbers are randomly generated within the correct range for each country but are not associated with any real subscriber. They will not connect to a real person if dialled."}},{"@type":"Question","name":"Will these numbers pass phone validation?","acceptedAnswer":{"@type":"Answer","text":"They will pass format validation (correct length, correct prefix, correct country code). They will not pass live validation checks that verify the number is actually assigned to a subscriber (such as carrier lookups or SMS delivery tests)."}},{"@type":"Question","name":"Can I generate toll-free numbers?","acceptedAnswer":{"@type":"Answer","text":"The current generator creates standard mobile/subscriber numbers. Toll-free numbers (800, 888, etc. in the US) are not included in this version but are on the roadmap."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will a generated number ring a real phone?","acceptedAnswer":{"@type":"Answer","text":"The US and UK numbers are in reserved ranges, so they do not belong to working subscribers. Numbers for other countries can match real subscribers, so do not call or text them."}},{"@type":"Question","name":"Will these numbers pass phone validation?","acceptedAnswer":{"@type":"Answer","text":"They pass format checks for length and digits. A live check, such as a carrier lookup, may reject them."}},{"@type":"Question","name":"Which format should I use?","acceptedAnswer":{"@type":"Answer","text":"Use the international format for forms that expect a country code, and the digits-only format for databases that store numbers as plain text."}},{"@type":"Question","name":"Is my list sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The numbers are generated and shown in your browser."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -181,23 +183,49 @@
 
   
   <div class="seo-content">
-    <h2>Country phone number formats</h2>
-    <p>Each country has its own dialing prefix, subscriber number length, and formatting convention. This generator uses the correct format for each country so the numbers look authentic and pass basic format validation.</p>
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>Which numbers are reserved</h2>
+  <p>For the United States, the generator uses the exchange 555 with line numbers 0100 to 0199. Those numbers are reserved for fictional use. For the United Kingdom, it uses the range 07700 900000 to 07700 900999, which Ofcom sets aside for drama. For India, Australia and Germany there is no reserved range, so a generated number can match a real subscriber.</p>
 
-    <h3>Supported formats</h3>
-    <ul>
-      <li><strong>United States (+1)</strong> — 10-digit number in NXX-NXX-XXXX format (area code 200–999)</li>
-      <li><strong>India (+91)</strong> — 10-digit mobile number starting with 6, 7, 8, or 9</li>
-      <li><strong>United Kingdom (+44)</strong> — 10-digit mobile starting with 07XXX XXXXXX</li>
-      <li><strong>Australia (+61)</strong> — 9-digit mobile in 04XX XXX XXX format</li>
-      <li><strong>Germany (+49)</strong> — 10-digit mobile starting with 015, 016, or 017</li>
-    </ul>
+  <h2>Sample output</h2>
+  <p>One run with the United States and the international format gave:</p>
+  <div class="mono-block">+1 (476) 555-0109
++1 (889) 555-0125
++1 (783) 555-0180</div>
 
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>United States.</strong> Every number has 555 in the exchange and a line number from 0100 to 0199. Area codes are random, so the number may look like a real area code, but the subscriber part is fictional.</li>
+    <li><strong>United Kingdom.</strong> Every number is in 07700 900, so none of them is a working mobile number.</li>
+    <li><strong>India, Australia and Germany.</strong> The numbers are random within the normal mobile ranges. They are not reserved, so do not use them to contact anyone.</li>
+    <li><strong>Formats.</strong> The international, local and digits-only formats all show the same number. Only the punctuation changes.</li>
+  </ul>
 
-    <div class="faq-item"><div class="faq-q">Are these real phone numbers? <span class="faq-toggle">+</span></div><div class="faq-a">No. Numbers are randomly generated within the correct range for each country but are not associated with any real subscriber. They will not connect to a real person if dialled.</div></div>
-    <div class="faq-item"><div class="faq-q">Will these numbers pass phone validation? <span class="faq-toggle">+</span></div><div class="faq-a">They will pass format validation (correct length, correct prefix, correct country code). They will not pass live validation checks that verify the number is actually assigned to a subscriber (such as carrier lookups or SMS delivery tests).</div></div>
-    <div class="faq-item"><div class="faq-q">Can I generate toll-free numbers? <span class="faq-toggle">+</span></div><div class="faq-a">The current generator creates standard mobile/subscriber numbers. Toll-free numbers (800, 888, etc. in the US) are not included in this version but are on the roadmap.</div></div>
+  <h2>Limits</h2>
+  <ul>
+    <li>Format checks only. The numbers are not checked against a live carrier lookup or an SMS service.</li>
+    <li>Duplicate numbers are possible in a long list, because digits are picked at random.</li>
+    <li>Do not send SMS messages or calls to these numbers unless they are your own test handsets.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Will a generated number ring a real phone? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The US and UK numbers are in reserved ranges, so they do not belong to working subscribers. Numbers for other countries can match real subscribers, so do not call or text them.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Will these numbers pass phone validation? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">They pass format checks for length and digits. A live check, such as a carrier lookup, may reject them.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Which format should I use? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Use the international format for forms that expect a country code, and the digits-only format for databases that store numbers as plain text.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is my list sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The numbers are generated and shown in your browser.</div>
+  </div>
+</div>
 
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/generators/test-name" class="related-card"><h4>Test name generator</h4><p>Names to pair with numbers</p></a>
@@ -247,9 +275,9 @@
 
 <script>
 const COUNTRIES={
-  US:{name:'United States',code:'+1',gen:()=>{const a=ri(200,999),b=ri(200,999),c=ri(0,9999);return{intl:`+1 (${a}) ${b}-${String(c).padStart(4,'0')}`,local:`(${a}) ${b}-${String(c).padStart(4,'0')}`,digits:`1${a}${b}${String(c).padStart(4,'0')}`};}},
+  US:{name:'United States',code:'+1',gen:()=>{const a=ri(200,999),c=String(ri(0,99)).padStart(2,'0');return{intl:`+1 (${a}) 555-01${c}`,local:`(${a}) 555-01${c}`,digits:`1${a}55501${c}`};}},
   IN:{name:'India',code:'+91',gen:()=>{const p=rp(['6','7','8','9']);const n=rd(9);return{intl:`+91 ${p}${n.slice(0,5)} ${n.slice(5)}`,local:`0${p}${n}`,digits:`91${p}${n}`};}},
-  UK:{name:'United Kingdom',code:'+44',gen:()=>{const a=ri(100,999),b=ri(100,999),c=ri(1000,9999);return{intl:`+44 7${a} ${b} ${c}`,local:`07${a} ${b} ${c}`,digits:`447${a}${b}${c}`};}},
+  UK:{name:'United Kingdom',code:'+44',gen:()=>{const c=String(ri(0,999)).padStart(3,'0');return{intl:`+44 7700 900${c}`,local:`07700 900${c}`,digits:`447700900${c}`};}},
   AU:{name:'Australia',code:'+61',gen:()=>{const a=ri(10,99),b=ri(100,999),c=ri(100,999);return{intl:`+61 4${a} ${b} ${c}`,local:`04${a} ${b} ${c}`,digits:`614${a}${b}${c}`};}},
   DE:{name:'Germany',code:'+49',gen:()=>{const p=rp(['15','16','17']);const n=rd(8);return{intl:`+49 ${p}${n.slice(0,4)} ${n.slice(4)}`,local:`0${p}${n}`,digits:`49${p}${n}`};}}
 };
