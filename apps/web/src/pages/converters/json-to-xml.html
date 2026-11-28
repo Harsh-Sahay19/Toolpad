@@ -17,7 +17,9 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://toolpad.in/converters"},{"@type":"ListItem","position":3,"name":"JSON to XML converter","item":"https://toolpad.in/converters/json-to-xml"}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my output have several root elements?","acceptedAnswer":{"@type":"Answer","text":"A top-level JSON array is converted item by item, and each item gets its own <root> . Put the array inside an object first."}},{"@type":"Question","name":"Can I change the root element name?","acceptedAnswer":{"@type":"Answer","text":"No. This tool always uses root . Rename the element in a text editor after converting if you need another name."}},{"@type":"Question","name":"Why does the output stay on screen after an error?","acceptedAnswer":{"@type":"Answer","text":"The error replaces the status message only. The previous result remains in the output box, so check the status line before you copy."}},{"@type":"Question","name":"What happens to a null value?","acceptedAnswer":{"@type":"Answer","text":"It is written as the text null inside the element, so {\"a\":null} becomes <a>null</a> ."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header">
@@ -140,13 +142,15 @@
   </div>
   <div id="st" style="display:none;padding:10px 16px;border-radius:var(--radius);font-size:13px;margin-bottom:24px"></div>
     <div class="seo-content">
-    <h2>How JSON to XML conversion works</h2>
-    <p>Each JSON key becomes an XML element name, and each value becomes the text inside that element. Nested objects become nested elements. An array becomes a set of repeated elements that share its key name. The whole document is wrapped in a <code>&lt;root&gt;</code> element, which is fixed in this tool.</p>
-    <h2>Example</h2>
-    <p>This JSON object:</p>
-    <div class="mono-block">{"user":{"name":"Ada","roles":["admin","dev"]}}</div>
-    <p>converts to:</p>
-    <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>How JSON to XML conversion works</h2>
+  <p>Each key becomes an element name, and each value becomes the text inside it. Nested objects become nested elements. An array becomes repeated elements that share the key's name. The whole document is wrapped in a <code>&lt;root&gt;</code> element, and that name cannot be changed.</p>
+
+  <h2>Worked example</h2>
+  <p>This JSON:</p>
+  <div class="mono-block">{"user":{"name":"Ada","roles":["admin","dev"]}}</div>
+  <p>converts to:</p>
+  <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 &lt;root&gt;
 &lt;user&gt;
 &lt;name&gt;Ada&lt;/name&gt;
@@ -154,14 +158,42 @@
 &lt;roles&gt;dev&lt;/roles&gt;
 &lt;/user&gt;
 &lt;/root&gt;</div>
-    <h2>Limitations</h2>
-    <ul>
-      <li>Text is escaped for <code>&amp;</code>, <code>&lt;</code> and <code>&gt;</code>, so ordinary values stay well-formed.</li>
-      <li>A top-level array produces several root elements, which is not valid XML. Wrap the array in an object first.</li>
-      <li>Keys must be valid XML element names. A key with a space, or one that starts with a digit, produces invalid XML.</li>
-      <li>JSON values are written as element text only. The tool does not create XML attributes.</li>
-    </ul>
+
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>Top-level array.</strong> <code>[{"a":1},{"a":2}]</code> gives two <code>&lt;root&gt;</code> elements side by side, which is not valid XML. Wrap the array in an object, such as <code>{"items":[{"a":1},{"a":2}]}</code>, to get one root.</li>
+    <li><strong>Key with a space.</strong> <code>{"my key": 1}</code> gives <code>&lt;my key&gt;1&lt;/my key&gt;</code> with the status <em>Converted successfully</em>. The tool does not reject it, but the XML is invalid.</li>
+    <li><strong>Invalid JSON.</strong> <code>{"a":}</code> gives <em>Error: Unexpected token '}', "{"a":}" is not valid JSON</em>.</li>
+    <li><strong>Special characters.</strong> <code>{"a":"x &amp; y &lt;z&gt;"}</code> gives <code>&lt;a&gt;x &amp;amp; y &amp;lt;z&amp;gt;&lt;/a&gt;</code>, so the text stays well-formed.</li>
+    <li><strong>Null.</strong> <code>{"a":null}</code> gives <code>&lt;a&gt;null&lt;/a&gt;</code>.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>The root element is always named <code>root</code>.</li>
+    <li>Values become element text only. The tool does not create XML attributes.</li>
+    <li>Keys must be valid XML names. The tool does not check them, so rename keys with spaces, or keys that start with a digit, before converting.</li>
+    <li>When the JSON is invalid, the error is shown but the output box keeps the previous result. Check the status line before you copy.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Why does my output have several root elements? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">A top-level JSON array is converted item by item, and each item gets its own <code>&lt;root&gt;</code>. Put the array inside an object first.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I change the root element name? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. This tool always uses <code>root</code>. Rename the element in a text editor after converting if you need another name.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why does the output stay on screen after an error? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The error replaces the status message only. The previous result remains in the output box, so check the status line before you copy.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What happens to a null value? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">It is written as the text <code>null</code> inside the element, so <code>{"a":null}</code> becomes <code>&lt;a&gt;null&lt;/a&gt;</code>.</div>
+  </div>
+</div>
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/converters/xml-to-json" class="related-card"><h4>XML to JSON</h4><p>Reverse conversion</p></a>
     <a href="/formatters/json" class="related-card"><h4>JSON formatter</h4><p>Prettify JSON</p></a>
@@ -195,6 +227,7 @@
       <p class="footer-h">Info</p>
       <a href="/api-docs">API docs</a>
       <a href="/about">About</a>
+      <a href="/changelog">Changelog</a>
       <a href="/contact">Contact</a>
       <a href="/tools">All tools</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a>
     </div>
