@@ -390,10 +390,13 @@ main { display: block; }
 .section-header p { color: var(--ink2); font-size: 15px; }
 
 @media (max-width: 600px) {
-  .page-head { padding-block: 20px 12px; }
+  .page-head { padding-block: 14px 10px; }
   .page-head h1 { font-size: 28px; }
   .page-head .lede { margin-top: 8px; font-size: 15px; line-height: 1.45; }
 }
+/* Reserved height for an ad slot once a live ad unit exists. Keeps the layout still while the ad loads. */
+.ad-reserved { min-height: 100px; margin: 24px auto; max-width: 336px; }
+@media (min-width: 900px) { .ad-reserved { min-height: 250px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 
 /* Long code and tokens wrap instead of widening the page. */
