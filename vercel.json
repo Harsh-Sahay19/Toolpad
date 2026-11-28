@@ -2,11 +2,51 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/generators/fake-address", "destination": "/generators/test-address", "permanent": true },
-    { "source": "/generators/fake-name", "destination": "/generators/test-name", "permanent": true },
-    { "source": "/generators/fake-email", "destination": "/generators/test-email", "permanent": true },
-    { "source": "/generators/fake-phone", "destination": "/generators/test-phone", "permanent": true },
-    { "source": "/generators/fake-profile", "destination": "/generators/test-profile", "permanent": true },
-    { "source": "/converters/docx-to-pdf", "destination": "/converters", "permanent": true }
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.toolpad.in"
+        }
+      ],
+      "destination": "https://toolpad.in/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/generators/fake-address",
+      "destination": "/generators/test-address",
+      "permanent": true
+    },
+    {
+      "source": "/generators/fake-name",
+      "destination": "/generators/test-name",
+      "permanent": true
+    },
+    {
+      "source": "/generators/fake-email",
+      "destination": "/generators/test-email",
+      "permanent": true
+    },
+    {
+      "source": "/generators/fake-phone",
+      "destination": "/generators/test-phone",
+      "permanent": true
+    },
+    {
+      "source": "/generators/fake-profile",
+      "destination": "/generators/test-profile",
+      "permanent": true
+    },
+    {
+      "source": "/converters/docx-to-pdf",
+      "destination": "/converters",
+      "permanent": true
+    },
+    {
+      "source": "/generators/credit-card",
+      "destination": "/generators",
+      "permanent": true
+    }
   ]
 }

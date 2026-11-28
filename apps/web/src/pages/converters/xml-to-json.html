@@ -17,8 +17,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
+
+
+
+
+<script type="application/ld+json" data-generated="webapp">{"@context":"https://schema.org","@type":"WebApplication","name":"XML to JSON converter","url":"https://toolpad.in/converters/xml-to-json","description":"Paste an XML document and get JSON. Attributes become keys starting with @, text becomes #text, and repeated elements become arrays. Runs in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://toolpad.in/converters"},{"@type":"ListItem","position":3,"name":"XML to JSON converter","item":"https://toolpad.in/converters/xml-to-json"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my XML sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser, so the XML you paste stays on your device."}},{"@type":"Question","name":"What happens to namespaces?","acceptedAnswer":{"@type":"Answer","text":"Element and attribute names are kept as written in the source, including any prefix such as ns:name . Namespace URIs are not resolved."}},{"@type":"Question","name":"Why does my XML show an error?","acceptedAnswer":{"@type":"Answer","text":"The input must be well-formed. Check for an unclosed tag, an unescaped & , or more than one root element. The status line shows the first problem the parser reports."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my XML sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser. The XML you paste is not uploaded to Toolpad."}},{"@type":"Question","name":"Why are my numbers in quotes?","acceptedAnswer":{"@type":"Answer","text":"XML text is read as a string, so 30 becomes \"30\" . Convert the value to a number in your code if you need one."}},{"@type":"Question","name":"Where did my XML comments go?","acceptedAnswer":{"@type":"Answer","text":"The parser ignores comments, so they are not in the output. Keep the original file if you need them."}},{"@type":"Question","name":"Why did one element turn into an array?","acceptedAnswer":{"@type":"Answer","text":"When two sibling elements have the same name, both values are kept in an array under that name, so no value is lost."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +48,6 @@
             <a class="menu-link" href="/generators/test-address-india">Test address India</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Financial</p>
-            <a class="menu-link" href="/generators/credit-card">Credit card</a>
             <a class="menu-link" href="/generators/iban">IBAN</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Device and network</p>
@@ -159,47 +165,65 @@
   </div>
 </section>
 
-<div class="ad-slot" role="complementary" aria-label="Advertisement">Advertisement</div>
 
 <div class="seo-content">
+  <p class="note">Last updated: 28 November 2026</p>
   <h2>How XML maps to JSON</h2>
-  <p>XML has elements, attributes and text, and JSON has objects, arrays and values. The converter uses these rules:</p>
-  <ul>
-    <li>The root element becomes the single top-level key of the JSON object.</li>
-    <li>Attributes become keys prefixed with <code>@</code>, for example <code>id="1"</code> becomes <code>"@id": "1"</code>.</li>
-    <li>Text inside an element with no child elements becomes the value. Text next to child elements is stored under <code>#text</code>.</li>
-    <li>Repeated sibling elements with the same name become an array.</li>
-  </ul>
-  <h3>Example</h3>
-  <div class="mono-block">&lt;person id="1"&gt;&lt;name&gt;John&lt;/name&gt;&lt;tag&gt;a&lt;/tag&gt;&lt;tag&gt;b&lt;/tag&gt;&lt;/person&gt;
+  <p>Each element becomes a key. Attributes get an <code>@</code> prefix. Text that sits next to attributes or child elements is kept under <code>#text</code>. When the same element name appears more than once, its values are collected into an array.</p>
 
-{
-  "person": {
+  <h2>Worked example</h2>
+  <p>This XML:</p>
+  <div class="mono-block">&lt;book id="1" lang="en"&gt;&lt;title&gt;Dune&lt;/title&gt;&lt;/book&gt;</div>
+  <p>converts to:</p>
+  <div class="mono-block">{
+  "book": {
     "@id": "1",
-    "name": "John",
-    "tag": ["a", "b"]
+    "@lang": "en",
+    "title": "Dune"
   }
 }</div>
 
-  <h3>Common uses</h3>
+  <h2>Edge cases</h2>
   <ul>
-    <li>Reading an XML API response in JavaScript or Python</li>
-    <li>Converting an XML config file into a format your code can load</li>
-    <li>Preparing XML test fixtures as JSON for comparison</li>
+    <li><strong>Repeated elements</strong> become an array. <code>&lt;list&gt;&lt;item&gt;a&lt;/item&gt;&lt;item&gt;b&lt;/item&gt;&lt;/list&gt;</code> gives <code>"item": ["a", "b"]</code>.</li>
+    <li><strong>Namespace prefixes</strong> are kept as written. <code>&lt;x:a&gt;</code> becomes the key <code>"x:a"</code>, and <code>xmlns:x</code> becomes <code>"@xmlns:x"</code>.</li>
+    <li><strong>CDATA</strong> is read as plain text. <code>&lt;![CDATA[a &lt; b]]&gt;</code> becomes <code>"a &lt; b"</code>.</li>
+    <li><strong>Comments</strong> are dropped. <code>&lt;a&gt;&lt;!-- c --&gt;&lt;b&gt;1&lt;/b&gt;&lt;/a&gt;</code> gives <code>{"a": {"b": "1"}}</code>.</li>
+    <li><strong>Empty elements</strong> become empty strings. <code>&lt;a/&gt;</code> gives <code>{"a": ""}</code>.</li>
+    <li><strong>Mixed content</strong> keeps the text under <code>#text</code>. <code>&lt;a&gt;text&lt;b&gt;1&lt;/b&gt;&lt;/a&gt;</code> gives <code>"#text": "text"</code> beside <code>"b": "1"</code>.</li>
+  </ul>
+
+  <h2>Errors</h2>
+  <p>When the input is not well-formed, the converter shows the parser's message and leaves the output empty:</p>
+  <ul>
+    <li><code>&lt;a&gt;&lt;b&gt;&lt;/a&gt;</code> gives <em>Invalid XML: error on line 1 at column 11: Opening and ending tag mismatch: b line 1 and a</em></li>
+    <li><code>&lt;a&gt;</code> gives <em>Invalid XML: error on line 1 at column 4: Premature end of data in tag a line 1</em></li>
+    <li><code>Hello</code> gives <em>Invalid XML: error on line 1 at column 1: Start tag expected, '&lt;' not found</em></li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Comments are not kept, so converting XML to JSON and back loses them.</li>
+    <li>Values are returned as text. <code>&lt;age&gt;30&lt;/age&gt;</code> becomes <code>"age": "30"</code>, not a number.</li>
+    <li>The tool checks that the XML is well-formed. It does not check it against a schema.</li>
   </ul>
 
   <h2>Questions</h2>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">Is my XML sent to a server? <span class="faq-toggle">+</span></button>
-    <div class="faq-a">No. The conversion runs in your browser, so the XML you paste stays on your device.</div>
+    <div class="faq-q">Is my XML sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The conversion runs in your browser. The XML you paste is not uploaded to Toolpad.</div>
   </div>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">What happens to namespaces? <span class="faq-toggle">+</span></button>
-    <div class="faq-a">Element and attribute names are kept as written in the source, including any prefix such as <code>ns:name</code>. Namespace URIs are not resolved.</div>
+    <div class="faq-q">Why are my numbers in quotes? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">XML text is read as a string, so <code>30</code> becomes <code>"30"</code>. Convert the value to a number in your code if you need one.</div>
   </div>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">Why does my XML show an error? <span class="faq-toggle">+</span></button>
-    <div class="faq-a">The input must be well-formed. Check for an unclosed tag, an unescaped <code>&amp;</code>, or more than one root element. The status line shows the first problem the parser reports.</div>
+    <div class="faq-q">Where did my XML comments go? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The parser ignores comments, so they are not in the output. Keep the original file if you need them.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why did one element turn into an array? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">When two sibling elements have the same name, both values are kept in an array under that name, so no value is lost.</div>
   </div>
 </div>
 
@@ -212,6 +236,9 @@
   </div>
 </section>
 
+  <div class="seo-content">
+  <h2>How XML maps to JSON</h2>
+  <p>Each element becomes a key. Attributes are kept with an <code>@</code> prefix, so an attribute named <code>id</code> becomes <code>@id</code>. Text that sits inside an element with attributes or child elements is kept under <code>#text</code>. When several sibling elements share a name, they become an array under that key, so the output keeps every value.</p>  </div>
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -224,7 +251,6 @@
       <a href="/generators/test-name">Test name</a>
       <a href="/generators/test-address">Test address</a>
       <a href="/generators/imei">IMEI</a>
-      <a href="/generators/credit-card">Credit card</a>
       <a href="/generators/password">Password</a>
     </div>
     <div class="footer-col">
@@ -239,6 +265,7 @@
       <p class="footer-h">Info</p>
       <a href="/api-docs">API docs</a>
       <a href="/about">About</a>
+      <a href="/changelog">Changelog</a>
       <a href="/contact">Contact</a>
       <a href="/tools">All tools</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a>
     </div>

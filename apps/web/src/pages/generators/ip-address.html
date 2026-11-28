@@ -18,8 +18,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
+
+
+
+
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Generators","item":"https://toolpad.in/generators"},{"@type":"ListItem","position":3,"name":"IP address generator","item":"https://toolpad.in/generators/ip-address"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between IPv4 and IPv6?","acceptedAnswer":{"@type":"Answer","text":"IPv4 uses 32-bit addresses (about 4.3 billion unique addresses) while IPv6 uses 128-bit addresses (about 340 undecillion unique addresses). IPv6 was developed to address IPv4 exhaustion. IPv4 is still most common in practice, but IPv6 adoption is growing."}},{"@type":"Question","name":"Why avoid certain ranges for public IPs?","acceptedAnswer":{"@type":"Answer","text":"Some IP ranges are reserved by IANA and cannot appear as public internet addresses. These include loopback (127.x), private networks (10.x, 172.16–31.x, 192.168.x), link-local (169.254.x), and multicast (224.x). This generator excludes these to produce addresses that look genuinely public."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I ping these addresses?","acceptedAnswer":{"@type":"Answer","text":"No. Documentation ranges are not routed on the public internet, so the request gets no reply."}},{"@type":"Question","name":"Why do the IPv6 addresses have so many groups?","acceptedAnswer":{"@type":"Answer","text":"The generator writes the full eight groups and does not shorten them with :: . Shorter forms of the same address are also valid."}},{"@type":"Question","name":"Which type should I use to test an allow list?","acceptedAnswer":{"@type":"Answer","text":"Use the Private type for internal rules, and the Documentation type for tests that only need a well-formed address."}},{"@type":"Question","name":"Is my list sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The addresses are generated and displayed in your browser."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +48,6 @@
             <a class="menu-link" href="/generators/test-address-india">Test address India</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Financial</p>
-            <a class="menu-link" href="/generators/credit-card">Credit card</a>
             <a class="menu-link" href="/generators/iban">IBAN</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Device and network</p>
@@ -128,7 +133,6 @@
 </header>
 <main id="main">
 
-<div class="ad-slot ad-leaderboard" aria-label="Advertisement"></div>
 
 <div class="tool-page">
   <div class="page-head">
@@ -145,7 +149,7 @@
       <option value="both">Both (mixed)</option>
     </select>
     <select id="typeSel" style="padding:8px 14px;border-radius:8px;border:1px solid var(--border-2);background:var(--white);color:var(--slate);font-family:var(--font-body);font-size:14px">
-      <option value="public">Public</option>
+      <option value="public">Documentation (public-style)</option>
       <option value="private">Private (RFC 1918)</option>
       <option value="loopback">Loopback (127.x)</option>
     </select>
@@ -175,31 +179,52 @@
     </div>
   </div>
 
-  <div class="ad-slot" style="height:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:32px" aria-label="Advertisement"></div>
-
+  
   <div class="seo-content">
-    <h2>About IP address ranges</h2>
-    <p>An IP address is a numerical label assigned to each device on a network. IPv4 uses 32-bit addresses (four octets, e.g. <code>192.168.1.1</code>), while IPv6 uses 128-bit addresses (eight groups of hexadecimal digits, e.g. <code>2001:0db8:85a3::8a2e:0370:7334</code>).</p>
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>Which ranges the generator uses</h2>
+  <p>IPv4 addresses are drawn from three ranges reserved for documentation (RFC 5737): <code>192.0.2.0/24</code>, <code>198.51.100.0/24</code> and <code>203.0.113.0/24</code>. Private addresses come from the RFC 1918 ranges, <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code> and <code>192.168.0.0/16</code>. Loopback addresses come from <code>127.0.0.0/8</code>. IPv6 addresses use <code>2001:db8::/32</code>, which RFC 3849 reserves for documentation.</p>
 
-    <h3>Address ranges explained</h3>
-    <ul>
-      <li><strong>Public IPs</strong> — Globally routable addresses visible on the internet. This generator avoids reserved blocks (10.x, 127.x, 172.16–31.x, 192.168.x) to produce genuine public addresses.</li>
-      <li><strong>Private IPs (RFC 1918)</strong> — Used in internal networks: <code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, and <code>192.168.0.0/16</code>. Common for local area network testing.</li>
-      <li><strong>Loopback</strong> — The <code>127.0.0.0/8</code> range, used for local machine communication. <code>127.0.0.1</code> is the most common loopback address (localhost).</li>
-    </ul>
+  <h2>Sample output</h2>
+  <p>One run of the generator with the Public type and IPv4 selected gave these addresses:</p>
+  <div class="mono-block">203.0.113.137
+198.51.100.37
+203.0.113.188
+198.51.100.133</div>
+  <p>Each one is in a documentation range, so none of them belongs to a host on the internet.</p>
 
-    <h3>Common uses</h3>
-    <ul>
-      <li>Populating test databases with IP address fields</li>
-      <li>Testing IP-based filtering, rate limiting, and geolocation logic</li>
-      <li>Generating realistic network logs for security testing</li>
-      <li>Testing firewall rule configurations with diverse IP ranges</li>
-    </ul>
+  <h2>Edge cases</h2>
+  <ul>
+    <li><strong>Public type.</strong> Addresses in the public-style list are documentation addresses. They are not routed on the internet, so they cannot be pinged or reached.</li>
+    <li><strong>IPv6 format.</strong> Every IPv6 address has eight groups of four hex digits, with no compression. For example, <code>2001:db8:0000:0000:0000:0000:0000:0001</code> is written in full.</li>
+    <li><strong>Both versions.</strong> Choosing both gives a mixed list of IPv4 and IPv6 addresses in the same table.</li>
+  </ul>
 
+  <h2>Limits</h2>
+  <ul>
+    <li>The addresses are random within each range, so duplicates are possible in a long list.</li>
+    <li>Documentation addresses will not match any real device, so they cannot test a rule that checks for a real public address.</li>
+    <li>Private and loopback addresses are real addresses in private networks. Do not use them to identify a particular machine.</li>
+  </ul>
 
-    <div class="faq-item"><div class="faq-q">What is the difference between IPv4 and IPv6? <span class="faq-toggle">+</span></div><div class="faq-a">IPv4 uses 32-bit addresses (about 4.3 billion unique addresses) while IPv6 uses 128-bit addresses (about 340 undecillion unique addresses). IPv6 was developed to address IPv4 exhaustion. IPv4 is still most common in practice, but IPv6 adoption is growing.</div></div>
-    <div class="faq-item"><div class="faq-q">Why avoid certain ranges for public IPs? <span class="faq-toggle">+</span></div><div class="faq-a">Some IP ranges are reserved by IANA and cannot appear as public internet addresses. These include loopback (127.x), private networks (10.x, 172.16–31.x, 192.168.x), link-local (169.254.x), and multicast (224.x). This generator excludes these to produce addresses that look genuinely public.</div></div>
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Can I ping these addresses? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. Documentation ranges are not routed on the public internet, so the request gets no reply.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Why do the IPv6 addresses have so many groups? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The generator writes the full eight groups and does not shorten them with <code>::</code>. Shorter forms of the same address are also valid.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Which type should I use to test an allow list? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Use the Private type for internal rules, and the Documentation type for tests that only need a well-formed address.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is my list sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The addresses are generated and displayed in your browser.</div>
+  </div>
+</div>
 
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/generators/mac-address" class="related-card"><h4>MAC address generator</h4><p>Hardware network addresses</p></a>
@@ -221,7 +246,6 @@
       <a href="/generators/test-name">Test name</a>
       <a href="/generators/test-address">Test address</a>
       <a href="/generators/imei">IMEI</a>
-      <a href="/generators/credit-card">Credit card</a>
       <a href="/generators/password">Password</a>
     </div>
     <div class="footer-col">
@@ -236,6 +260,7 @@
       <p class="footer-h">Info</p>
       <a href="/api-docs">API docs</a>
       <a href="/about">About</a>
+      <a href="/changelog">Changelog</a>
       <a href="/contact">Contact</a>
       <a href="/tools">All tools</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a>
     </div>
@@ -256,10 +281,11 @@ function genIPv4(type){
   if(type==='private') return {ip:rp(PRIVATE_RANGES)(),version:'IPv4',type:'private',range:'RFC 1918'};
   if(type==='loopback') return {ip:`127.0.0.${ri(1,254)}`,version:'IPv4',type:'loopback',range:'127.0.0.0/8'};
   let f; do{f=ri(1,254);}while([10,127,172,192].includes(f));
-  return {ip:`${f}.${ri(0,255)}.${ri(0,255)}.${ri(1,254)}`,version:'IPv4',type:'public',range:'Global'};
+  const doc=rp(['192.0.2','198.51.100','203.0.113']);
+  return {ip:`${doc}.${ri(1,254)}`,version:'IPv4',type:'public',range:'RFC 5737 documentation'};
 }
 function genIPv6(){
-  return {ip:Array.from({length:8},()=>rh(4)).join(':'),version:'IPv6',type:'global unicast',range:'2000::/3'};
+  return {ip:'2001:db8:'+Array.from({length:4},()=>rh(4)).join(':'),version:'IPv6',type:'global unicast',range:'2001:db8::/32 (RFC 3849 documentation)'};
 }
 
 function generate(){

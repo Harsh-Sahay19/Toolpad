@@ -17,8 +17,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
+
+
+
+
+<script type="application/ld+json" data-generated="webapp">{"@context":"https://schema.org","@type":"WebApplication","name":"XML formatter","url":"https://toolpad.in/formatters/xml","description":"Format, minify and validate XML. Errors show the first problem the parser finds. Everything runs in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Formatters","item":"https://toolpad.in/formatters"},{"@type":"ListItem","position":3,"name":"XML formatter","item":"https://toolpad.in/formatters/xml"}]}</script>
-<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my XML sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Formatting, minifying and validation all run in your browser."}},{"@type":"Question","name":"Does it keep comments and CDATA sections?","acceptedAnswer":{"@type":"Answer","text":"Yes. Comments and CDATA sections are kept as they are in the source."}},{"@type":"Question","name":"Does validation check against a schema?","acceptedAnswer":{"@type":"Answer","text":"No. Validation checks only that the XML is well-formed. It does not check against an XSD or DTD."}}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my XML sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Formatting, minifying and validation all run in your browser."}},{"@type":"Question","name":"Does it keep comments and CDATA sections?","acceptedAnswer":{"@type":"Answer","text":"Yes. Comments and CDATA sections are written out as they appear in the input."}},{"@type":"Question","name":"Does validation check against a schema?","acceptedAnswer":{"@type":"Answer","text":"No. Validation checks only that the XML is well-formed. A document can pass and still fail a system that expects specific elements."}},{"@type":"Question","name":"Why is the output box unchanged after I click Validate?","acceptedAnswer":{"@type":"Answer","text":"Validate only reports a result in the status line. Use Format or Minify to write new output."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +48,6 @@
             <a class="menu-link" href="/generators/test-address-india">Test address India</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Financial</p>
-            <a class="menu-link" href="/generators/credit-card">Credit card</a>
             <a class="menu-link" href="/generators/iban">IBAN</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Device and network</p>
@@ -161,35 +167,53 @@
   </div>
 </section>
 
-<div class="ad-slot" role="complementary" aria-label="Advertisement">Advertisement</div>
 
 <div class="seo-content">
+  <p class="note">Last updated: 28 November 2026</p>
   <h2>What the formatter does</h2>
-  <ul>
-    <li><strong>Format</strong> indents nested elements by two spaces, so the structure is easy to read.</li>
-    <li><strong>Minify</strong> removes indentation and whitespace between elements.</li>
-    <li><strong>Validate</strong> checks that the XML is well-formed and reports the first error with its message.</li>
-  </ul>
-  <h3>Example</h3>
-  <div class="mono-block">&lt;root&gt;&lt;item id="1"&gt;Alpha&lt;/item&gt;&lt;item id="2"/&gt;&lt;/root&gt;
+  <p>Format rewrites the document with indentation. Minify removes all whitespace between tags. Validate parses the document and reports the first syntax error. Validate does not change the output box.</p>
 
-&lt;root&gt;
-  &lt;item id="1"&gt;Alpha&lt;/item&gt;
-  &lt;item id="2"/&gt;
-&lt;/root&gt;</div>
+  <h2>Worked example</h2>
+  <p>Formatting <code>&lt;a&gt;&lt;!-- c --&gt;&lt;b/&gt;&lt;/a&gt;</code> gives:</p>
+  <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;a&gt;
+  &lt;!-- c --&gt;
+  &lt;b/&gt;
+&lt;/a&gt;</div>
+  <p>Minifying the indented input <code>&lt;a&gt;</code>, a line break, <code>&lt;b&gt;1&lt;/b&gt;</code>, a line break, <code>&lt;/a&gt;</code> gives:</p>
+  <div class="mono-block">&lt;?xml version="1.0" encoding="UTF-8"?&gt;&lt;a&gt;&lt;b&gt;1&lt;/b&gt;&lt;/a&gt;</div>
+
+  <h2>Common parse errors</h2>
+  <ul>
+    <li><strong>Mismatched tags.</strong> <code>&lt;a&gt;&lt;b&gt;&lt;/a&gt;</code> gives <em>Invalid XML: error on line 1 at column 11: Opening and ending tag mismatch: b line 1 and a</em>.</li>
+    <li><strong>A bare ampersand.</strong> <code>&lt;a&gt;Tom &amp; Jerry&lt;/a&gt;</code> gives <em>Invalid XML: error on line 1 at column 9: xmlParseEntityRef: no name</em>. The fixed version, <code>&lt;a&gt;&lt;b&gt;Tom &amp;amp; Jerry&lt;/b&gt;&lt;/a&gt;</code>, gives <em>Valid. The XML is well-formed.</em></li>
+    <li><strong>Two root elements.</strong> <code>&lt;a/&gt;&lt;b/&gt;</code> gives <em>Invalid XML: error on line 1 at column 5: Extra content at the end of the document</em>. A document needs one root element. Wrap both in a parent element.</li>
+    <li><strong>Empty input.</strong> Clicking a button with no text gives <em>Paste some XML first.</em></li>
+  </ul>
+
+  <h2>Limits</h2>
+  <ul>
+    <li>Validation checks only that the XML is well-formed. It does not check element names or structure against a schema or DTD.</li>
+    <li>The output always starts with an XML declaration, <code>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</code>, even when the input has none.</li>
+    <li>Comments and CDATA sections are kept as they appear in the source.</li>
+  </ul>
 
   <h2>Questions</h2>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">Is my XML sent to a server? <span class="faq-toggle">+</span></button>
+    <div class="faq-q">Is my XML sent to a server? <span class="faq-toggle">+</span></div>
     <div class="faq-a">No. Formatting, minifying and validation all run in your browser.</div>
   </div>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">Does it keep comments and CDATA sections? <span class="faq-toggle">+</span></button>
-    <div class="faq-a">Yes. Comments and CDATA sections are kept as they are in the source.</div>
+    <div class="faq-q">Does it keep comments and CDATA sections? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Yes. Comments and CDATA sections are written out as they appear in the input.</div>
   </div>
   <div class="faq-item">
-    <button class="faq-q" type="button" aria-expanded="false">Does validation check against a schema? <span class="faq-toggle">+</span></button>
-    <div class="faq-a">No. Validation checks only that the XML is well-formed. It does not check against an XSD or DTD.</div>
+    <div class="faq-q">Does validation check against a schema? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. Validation checks only that the XML is well-formed. A document can pass and still fail a system that expects specific elements.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Why is the output box unchanged after I click Validate? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">Validate only reports a result in the status line. Use Format or Minify to write new output.</div>
   </div>
 </div>
 
@@ -202,6 +226,15 @@
   </div>
 </section>
 
+  <div class="seo-content">
+  <h2>Well-formed and valid are different</h2>
+  <p>A well-formed XML document follows the syntax rules: one root element, matching tags, and correctly escaped text. A valid document also matches a schema or DTD that defines which elements are allowed. This tool checks that a document is well-formed. It does not check it against a schema, so a document can pass here and still be rejected by a system that expects specific elements.</p>
+  <h2>Tips</h2>
+  <ul>
+    <li>Minify XML before sending it in a request body, but keep the original file for review, because indentation is removed.</li>
+    <li>Escape ampersands and angle brackets inside text, or wrap the text in a CDATA section.</li>
+    <li>If validation fails, fix the first reported error and check again, because one missing tag can cause several later errors.</li>
+  </ul>  </div>
 </main>
 <footer class="site-footer">
   <div class="container footer-grid">
@@ -214,7 +247,6 @@
       <a href="/generators/test-name">Test name</a>
       <a href="/generators/test-address">Test address</a>
       <a href="/generators/imei">IMEI</a>
-      <a href="/generators/credit-card">Credit card</a>
       <a href="/generators/password">Password</a>
     </div>
     <div class="footer-col">
@@ -229,6 +261,7 @@
       <p class="footer-h">Info</p>
       <a href="/api-docs">API docs</a>
       <a href="/about">About</a>
+      <a href="/changelog">Changelog</a>
       <a href="/contact">Contact</a>
       <a href="/tools">All tools</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a>
     </div>

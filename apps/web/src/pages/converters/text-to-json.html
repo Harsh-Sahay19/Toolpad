@@ -17,7 +17,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles/main.css">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6178110448665517" crossorigin="anonymous"></script>
+
+
+
+
+<script type="application/ld+json" data-generated="webapp">{"@context":"https://schema.org","@type":"WebApplication","name":"Text to JSON converter","url":"https://toolpad.in/converters/text-to-json","description":"Convert plain key:value text into structured JSON objects. Each line should be in key: value or key = value format. Runs entirely in your browser.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in a web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+
+
 <script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolpad.in/"},{"@type":"ListItem","position":2,"name":"Converters","item":"https://toolpad.in/converters"},{"@type":"ListItem","position":3,"name":"Text to JSON converter","item":"https://toolpad.in/converters/text-to-json"}]}</script>
+<script type="application/ld+json" data-generated="seo">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my text sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser, so the text you paste stays on your device."}},{"@type":"Question","name":"Why did a line disappear from my output?","acceptedAnswer":{"@type":"Answer","text":"The line had no colon or equals sign, so there was no key to write. Add a separator to the line."}},{"@type":"Question","name":"What happens when a key appears twice?","acceptedAnswer":{"@type":"Answer","text":"The last value wins. Remove the duplicate line if you need the first value."}},{"@type":"Question","name":"Can I write nested objects?","acceptedAnswer":{"@type":"Answer","text":"No. Each line gives one top-level key. Use the CSV to JSON converter for lists of records."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a><header class="site-header">
@@ -39,7 +47,6 @@
             <a class="menu-link" href="/generators/test-address-india">Test address India</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Financial</p>
-            <a class="menu-link" href="/generators/credit-card">Credit card</a>
             <a class="menu-link" href="/generators/iban">IBAN</a>
           </div>
           <div class="nav-menu-col"><p class="menu-title">Device and network</p>
@@ -123,8 +130,7 @@
     <div class="mobile-nav-group"><a href="/api-docs">API</a></div>
   </div>
 </header>
-<main id="main"><div class="ad-slot ad-leaderboard" aria-label="Advertisement"></div>
-<div class="tool-page">
+<main id="main"><div class="tool-page">
   <div class="page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/converters">Converters</a> › Text to JSON</nav>
     <h1>Text to JSON converter</h1>
@@ -140,51 +146,62 @@
     <div class="workspace-panel"><div class="panel-header"><h3>JSON output</h3><div style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn btn-sm" id="btnCopy">Copy</button><button class="btn btn-sm" id="btnDl">Download</button></div></div><div class="panel-body" style="padding:0"><textarea class="output-area large" id="output" readonly></textarea></div></div>
   </div>
   <div id="st" style="display:none;padding:10px 16px;border-radius:var(--radius);font-size:13px;margin-bottom:24px"></div>
-  <div class="ad-slot" style="height:90px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:32px" aria-label="Advertisement"></div>
-  <section class="seo-content" data-draft="guide">
-  <h2>What this converter does</h2>
-  <p>Text to JSON turns plain <code>key: value</code> lines into a JSON object. It is useful when notes, settings or sample data are written as simple text and you need JSON for an API request, a config file or a test fixture. The conversion runs in your browser.</p>
+    <div class="seo-content">
+  <p class="note">Last updated: 28 November 2026</p>
+  <h2>How text becomes JSON</h2>
+  <p>Each line becomes one key and value. The text before the first colon is the key, and the text after it is the value. If a line has no colon, the first equals sign is used. Values that are <code>true</code> or <code>false</code> become booleans, and values that look like numbers become numbers. Everything else stays a string.</p>
 
-  <h2>How to use it</h2>
-  <ol>
-    <li>Type or paste one <code>key: value</code> pair per line into the input box. For example, <code>name: John</code> on one line and <code>age: 30</code> on the next.</li>
-    <li>Click <strong>Convert to JSON</strong>. The result appears in the output box.</li>
-    <li>Copy the output or download it.</li>
-  </ol>
-  <p>Example input and output:</p>
-  <div class="mono-block">name: John
-age: 30</div>
+  <h2>Worked example</h2>
+  <p>This text:</p>
+  <div class="mono-block">name: Ada
+age: 30
+active: true
+empty:</div>
+  <p>converts to:</p>
   <div class="mono-block">{
-  "name": "John",
-  "age": 30
+  "name": "Ada",
+  "age": 30,
+  "active": true,
+  "empty": ""
 }</div>
+  <p>The status line reports <em>Converted 4 fields</em>.</p>
 
-  <h2>How the conversion works</h2>
-  <p>Each line is split at its first <code>:</code> (or at <code>=</code> if the line has no colon). The text before the separator becomes the key, and the text after it becomes the value, with surrounding spaces removed.</p>
+  <h2>Edge cases</h2>
   <ul>
-    <li><code>true</code> and <code>false</code> become JSON booleans.</li>
-    <li>Values that look like numbers become JSON numbers, so <code>30</code> stays <code>30</code>.</li>
-    <li>Other values stay as text, and an empty value stays an empty string.</li>
-    <li>Lines without a separator are skipped.</li>
-    <li>If a key appears twice, the later value replaces the earlier one.</li>
-  </ul>
-  <p>Text to JSON does not read nested structures or lists written in the text. Each key becomes one top-level field.</p>
-
-  <h2>When to use a different tool</h2>
-  <ul>
-    <li>To check or pretty-print JSON you already have, use the <a href="/formatters/json">JSON formatter</a>.</li>
-    <li>To convert a table of rows, use <a href="/converters/csv-to-json">CSV to JSON</a>.</li>
-    <li>To produce XML from the same key-value text, use <a href="/converters/text-to-xml">Text to XML</a>.</li>
+    <li><strong>Colon inside a value.</strong> <code>time: 10:30</code> gives <code>"time": "10:30"</code>. Only the first colon separates the key.</li>
+    <li><strong>Equals sign.</strong> <code>color=red</code> gives <code>"color": "red"</code>, because the line has no colon.</li>
+    <li><strong>Line without a separator.</strong> <code>just text</code> followed by <code>name: Ada</code> gives only <code>"name": "Ada"</code>. The first line is dropped without a message.</li>
+    <li><strong>Duplicate key.</strong> <code>tag: a</code> followed by <code>tag: b</code> gives <code>"tag": "b"</code>. The earlier value is replaced without a warning.</li>
+    <li><strong>Key with spaces.</strong> <code>first name: Ada</code> gives the key <code>"first name"</code>, with the space kept.</li>
   </ul>
 
-  <h2>Privacy</h2>
-  <p>The text you paste is processed in your browser and is not sent to Toolpad's servers. Clearing the page removes it.</p>
-</section>
+  <h2>Limits</h2>
+  <ul>
+    <li>The output is always a flat object. Nested structures cannot be written in this format.</li>
+    <li>Lines without a separator are skipped, and duplicate keys keep the last value.</li>
+    <li>Numbers are converted, so a value such as <code>007</code> becomes <code>7</code>.</li>
+  </ul>
 
-  <div class="seo-content">
-    <h2>How text to JSON works</h2>
-    <p>Each line is parsed as a key-value pair split by <code>:</code> or <code>=</code>. Numbers and booleans are automatically typed. Use this to quickly convert config files, notes, or clipboard data into structured JSON.</p>
+  <h2>Questions</h2>
+  <div class="faq-item">
+    <div class="faq-q">Is my text sent to a server? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. The conversion runs in your browser, so the text you paste stays on your device.</div>
   </div>
+  <div class="faq-item">
+    <div class="faq-q">Why did a line disappear from my output? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The line had no colon or equals sign, so there was no key to write. Add a separator to the line.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What happens when a key appears twice? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">The last value wins. Remove the duplicate line if you need the first value.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I write nested objects? <span class="faq-toggle">+</span></div>
+    <div class="faq-a">No. Each line gives one top-level key. Use the <a href="/converters/csv-to-json">CSV to JSON</a> converter for lists of records.</div>
+  </div>
+</div>
+
+  
   <div class="related-tools"><h3>Related tools</h3><div class="related-grid">
     <a href="/converters/text-to-xml" class="related-card"><h4>Text to XML</h4><p>Convert to XML instead</p></a>
     <a href="/formatters/json" class="related-card"><h4>JSON formatter</h4><p>Prettify JSON</p></a>
@@ -203,7 +220,6 @@ age: 30</div>
       <a href="/generators/test-name">Test name</a>
       <a href="/generators/test-address">Test address</a>
       <a href="/generators/imei">IMEI</a>
-      <a href="/generators/credit-card">Credit card</a>
       <a href="/generators/password">Password</a>
     </div>
     <div class="footer-col">
@@ -218,6 +234,7 @@ age: 30</div>
       <p class="footer-h">Info</p>
       <a href="/api-docs">API docs</a>
       <a href="/about">About</a>
+      <a href="/changelog">Changelog</a>
       <a href="/contact">Contact</a>
       <a href="/tools">All tools</a><a href="/terms">Terms</a><a href="/disclaimer">Disclaimer</a><a href="/privacy">Privacy</a>
     </div>

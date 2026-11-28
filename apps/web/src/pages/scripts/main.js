@@ -8,7 +8,6 @@ const TOOLS = [
   { name: 'Full profile generator',     url: '/generators/test-profile',     tag: 'USER', icon: 'person', cat: 'Generators', group: 'Personal',         desc: 'A complete test person with name, contact and address.' },
   { name: 'Test address generator',     url: '/generators/test-address',     tag: 'ADDR', icon: 'pin', cat: 'Generators', group: 'Personal',         desc: 'Test postal addresses for the US, India and the UK.' },
   { name: 'Test address for India',     url: '/generators/test-address-india', tag: 'PIN', icon: 'pin', cat: 'Generators', group: 'Personal',        desc: 'Indian test addresses with PIN codes by state.' },
-  { name: 'Credit card generator',      url: '/generators/credit-card',      tag: 'CARD', icon: 'card', cat: 'Generators', group: 'Financial',        desc: 'Luhn-valid test card numbers for payment flows.' },
   { name: 'IBAN generator',             url: '/generators/iban',             tag: 'IBAN', icon: 'bank', cat: 'Generators', group: 'Financial',        desc: 'MOD-97-valid test IBANs for GB, DE and FR.' },
   { name: 'IMEI generator',             url: '/generators/imei',             tag: 'IMEI', icon: 'device', cat: 'Generators', group: 'Device & network', desc: 'Luhn-valid test IMEI numbers, and a validator.' },
   { name: 'IMSI generator',             url: '/generators/imsi',             tag: 'IMSI', icon: 'device', cat: 'Generators', group: 'Device & network', desc: 'Test IMSI numbers with operator MCC-MNC codes.' },

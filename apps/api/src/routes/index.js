@@ -13,7 +13,7 @@ router.get('/', (req, res) => res.json({
   name: 'Toolpad API', version: '2.0.0',
   categories: {
     personal:  ['profile','name','email','phone'],
-    financial: ['credit-card','iban','bank-account','transaction-id'],
+    financial: ['iban','bank-account','transaction-id'],
     network:   ['uuid','mac','ip','imei','imsi','iccid','user-agent'],
     location:  ['address','coordinates','timezone'],
     datatools: ['format/json','format/xml','convert/json-to-xml','convert/xml-to-json',
@@ -38,11 +38,6 @@ router.get('/personal/username',(req, res) => ok(res, multi(n(req.query.count), 
 router.get('/personal/dob',     (req, res) => ok(res, multi(n(req.query.count), () => forge.personal.dateOfBirth())));
 
 // ── Financial ─────────────────────────────────────────────────────────────────
-router.get('/financial/credit-card', (req, res) => {
-  const VALID = ['visa','mastercard','amex','discover','jcb'];
-  if (req.query.network && !VALID.includes(req.query.network)) return err(res, `network must be one of: ${VALID.join(', ')}`);
-  ok(res, multi(n(req.query.count, 50), () => forge.financial.creditCard(req.query.network)));
-});
 router.get('/financial/iban', (req, res) => {
   const VALID = ['GB','DE','FR'];
   const cc = (req.query.country || 'GB').toUpperCase();
